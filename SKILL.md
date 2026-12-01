@@ -45,7 +45,7 @@ Open **every** sheet and still. The numbers say how much; only the frames say wh
 Pick the topic (or take the one you were given). Write a shot list sized to the pacing numbers: shots per minute from `cuts_per_min`, something new on screen at the rate of `events_per_min`. Decide the palette from the measured palettes, not from memory of the channel.
 
 ### 4. Build in Remotion
-- Blank Remotion 4 project, 1920×1080, 30 fps, output `out/final.mp4`. Copy `templates/remotion.config.ts` if you are on macOS (installed Chrome, one render tab).
+- Blank Remotion 4 project, 1920×1080, 30 fps, output `out/final.mp4`. Copy `templates/remotion.config.ts` if you are on macOS (installed Chrome, one render tab, and the `angle-egl` graphics backend so labels don't drop out of single frames).
 - Draw everything yourself in SVG/React. Aim at the measured means on purpose:
   - `flatness` and `edge_density` tell you how much gradient, glow, texture and fine detail to add. Code-drawn scenes come out too flat and too clean unless you add them;
   - `cam_moving` and `cam_speed` tell you how often and how fast the whole frame should drift;
@@ -62,6 +62,8 @@ python3 tools/render_glitches.py out/final.mp4          # expect: glitch frames:
 python3 tools/score_render.py out/final.mp4 style/ --out out/score.json
 ```
 `score_render.py` cuts your render into segments of the same length as the reference segments, so `score_median` is directly comparable with `original_against_itself`. Read `parts` (lowest first) and `measured_vs_target`, fix the two or three weakest metrics, render again. Stop after three rounds or when you are within about 5 points of the original's own median.
+
+On macOS, if the user wants the final file without a single dropped frame, render it once more with `--gl=swangle` when the code is final (about 5 times slower; see LESSONS.md).
 
 Then compare by eye: run `python3 tools/style_from_video.py out/final.mp4 out/check --trim-start 0 --trim-end 0 --sheet-frames 9` and put your sheet next to the reference sheets. Name three visible differences and fix them. The score measures statistics, not craft.
 
